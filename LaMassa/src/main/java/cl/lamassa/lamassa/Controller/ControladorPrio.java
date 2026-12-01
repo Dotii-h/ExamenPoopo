@@ -1,24 +1,43 @@
 package cl.lamassa.lamassa.Controller;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-
-//Controlador principal este deriva a los otros ojo  no mezclar OJO PIOJO
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import java.io.IOException;
 
 public class ControladorPrio {
 
     @FXML
-    private Label lblTitulo;
+    private StackPane contenedorCentral;
 
     @FXML
-    private Button btnAccion;
+    private VBox panelBienvenida;
 
     @FXML
-    private Label lblEstado;
+    public void mostrarInicio() {
+        contenedorCentral.getChildren().setAll(panelBienvenida);
+    }
 
     @FXML
-    private void onBtnAccionClick() {
-        lblEstado.setText("Boton presionado");
+    public void mostrarPedidos() {
+        cargarVista("pedidos-view.fxml");
+    }
+
+    @FXML
+    public void mostrarClientes() {
+        cargarVista("clientes-view.fxml");
+    }
+
+    private void cargarVista(String nombreFxml) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/lamassa/lamassa/" + nombreFxml));
+            Parent vista = loader.load();
+            contenedorCentral.getChildren().setAll(vista);
+        } catch (IOException e) {
+            System.err.println("Error al cargar la vista: " + nombreFxml);
+            e.printStackTrace();
+        }
     }
 }

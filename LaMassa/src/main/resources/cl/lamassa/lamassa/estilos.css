@@ -1,35 +1,108 @@
 .root {
-    -color-fondo: #F4F4F6;
-    -color-tarjeta: #FFFFFF;
-    -color-primario: #D62828;
-    -color-barra: #1D3557;
+    -color-negro: #18181B;
+    -color-negro-suave: #27272A;
+    -color-rojo: #D62828;
+    -color-rojo-hover: #B51D1D;
+    -color-naranja: #F77F00;
+    -color-blanco: #FFFFFF;
+    -color-fondo: #F4F4F5;
     -fx-background-color: -color-fondo;
     -fx-font-family: "Segoe UI", sans-serif;
 }
 
+/* Barra superior negra con borde inferior rojo */
 .barra-superior {
-    -fx-background-color: -color-barra;
-    -fx-padding: 15px 25px;
+    -fx-background-color: -color-negro;
+    -fx-padding: 14px 25px;
+    -fx-border-color: -color-rojo;
+    -fx-border-width: 0 0 3px 0;
 }
 
 .titulo-principal {
-    -fx-text-fill: #FFFFFF;
-    -fx-font-size: 20px;
+    -fx-text-fill: -color-blanco;
+    -fx-font-size: 22px;
     -fx-font-weight: bold;
 }
 
-.tarjeta {
-    -fx-background-color: -color-tarjeta;
-    -fx-background-radius: 10px;
-    -fx-padding: 18px;
-    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 8, 0, 0, 2);
+.subtitulo-barra {
+    -fx-text-fill: -color-naranja;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
 }
 
-.boton-accion {
-    -fx-background-color: -color-primario;
-    -fx-text-fill: #FFFFFF;
+/* Menú lateral oscuro */
+.menu-lateral {
+    -fx-background-color: -color-negro-suave;
+    -fx-padding: 20px 15px;
+}
+
+.boton-menu {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-blanco;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 11px 15px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.boton-menu:hover {
+    -fx-background-color: -color-rojo;
+}
+
+/* Tarjetas blancas con sombra sutil */
+.tarjeta {
+    -fx-background-color: -color-blanco;
+    -fx-background-radius: 10px;
+    -fx-padding: 20px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.10), 10, 0, 0, 3);
+}
+
+.tarjeta-bienvenida {
+    -fx-background-color: -color-blanco;
+    -fx-background-radius: 14px;
+    -fx-padding: 35px;
+    -fx-border-color: -color-negro;
+    -fx-border-width: 2px;
+    -fx-border-radius: 14px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.18), 15, 0, 0, 5);
+}
+
+/* Botones de acción (Rojo y Naranja) */
+.boton-rojo {
+    -fx-background-color: -color-rojo;
+    -fx-text-fill: -color-blanco;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 18px;
+    -fx-cursor: hand;
+}
+
+.boton-rojo:hover {
+    -fx-background-color: -color-rojo-hover;
+}
+
+.boton-naranja {
+    -fx-background-color: -color-naranja;
+    -fx-text-fill: -color-blanco;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 18px;
+    -fx-cursor: hand;
+}
+
+.boton-naranja:hover {
+    -fx-opacity: 0.9;
+}
+
+.boton-secundario {
+    -fx-background-color: -color-negro;
+    -fx-text-fill: -color-blanco;
     -fx-font-weight: bold;
     -fx-background-radius: 6px;
-    -fx-padding: 8px 16px;
+    -fx-padding: 10px 16px;
     -fx-cursor: hand;
 }
