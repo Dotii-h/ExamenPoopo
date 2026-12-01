@@ -1,0 +1,35 @@
+.root {
+    -color-fondo: #F4F4F6;
+    -color-tarjeta: #FFFFFF;
+    -color-primario: #D62828;
+    -color-barra: #1D3557;
+    -fx-background-color: -color-fondo;
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+.barra-superior {
+    -fx-background-color: -color-barra;
+    -fx-padding: 15px 25px;
+}
+
+.titulo-principal {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.tarjeta {
+    -fx-background-color: -color-tarjeta;
+    -fx-background-radius: 10px;
+    -fx-padding: 18px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 8, 0, 0, 2);
+}
+
+.boton-accion {
+    -fx-background-color: -color-primario;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}

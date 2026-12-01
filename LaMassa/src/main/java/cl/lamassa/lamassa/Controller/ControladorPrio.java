@@ -4,7 +4,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
-public class HelloController {
+//Controlador principal este deriva a los otros ojo  no mezclar OJO PIOJO
+
+public class ControladorPrio {
 
     @FXML
     private Label lblTitulo;

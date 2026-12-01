@@ -7,7 +7,7 @@
 
 <VBox alignment="CENTER" spacing="16.0" xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="cl.lamassa.lamassa.Controller.HelloController">
+      fx:controller="cl.lamassa.lamassa.Controller.ControladorPrio">
     <padding>
         <Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/>
     </padding>
