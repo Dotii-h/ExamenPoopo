@@ -20,7 +20,7 @@
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
     <children>
-        //formulario
+        <!-- formulario -->
         <ScrollPane fitToWidth="true" prefWidth="390.0" style="-fx-background-color: transparent;">
             <content>
                 <VBox spacing="10.0" styleClass="tarjeta">
@@ -69,7 +69,7 @@
 
                         <Separator />
 
-                       //clasic
+                        <!-- clasica -->
                         <VBox fx:id="panelClasica" spacing="6.0">
                             <children>
                                 <Label style="-fx-font-weight: bold; -fx-text-fill: #D62828;" text="Opciones Pizza Clásica" />
@@ -80,7 +80,7 @@
                             </children>
                         </VBox>
 
-                        //gourmet
+                        <!-- gourmet -->
                         <VBox fx:id="panelGourmet" spacing="6.0">
                             <children>
                                 <Label style="-fx-font-weight: bold; -fx-text-fill: #F77F00;" text="Opciones Pizza Gourmet" />
@@ -92,7 +92,7 @@
                             </children>
                         </VBox>
 
-                        //promo
+                        <!-- promo -->
                         <VBox fx:id="panelCombo" spacing="6.0">
                             <children>
                                 <Label style="-fx-font-weight: bold; -fx-text-fill: #18181B;" text="Opciones Combo Promocional" />
@@ -113,7 +113,7 @@
             </content>
         </ScrollPane>
 
-        //tablacocin
+        <!-- tablacocin -->
         <VBox spacing="12.0" styleClass="tarjeta" HBox.hgrow="ALWAYS">
             <children>
                 <HBox alignment="CENTER_LEFT" spacing="10.0">

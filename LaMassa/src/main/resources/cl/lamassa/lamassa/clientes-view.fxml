@@ -15,7 +15,7 @@
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
     <children>
-        //formulario
+        <!-- formulario -->
         <VBox prefWidth="350.0" spacing="10.0" styleClass="tarjeta">
             <children>
                 <Label style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #18181B;" text="Registrar Cliente" />
@@ -42,7 +42,7 @@
                     </children>
                 </HBox>
 
-                //espacioimagen
+                <!-- espacioimagen -->
                 <ImageView fx:id="imgBannerCliente" fitHeight="110.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true">
                     <VBox.margin>
                         <Insets top="15.0" />
@@ -51,7 +51,7 @@
             </children>
         </VBox>
 
-        //tablad
+        <!-- tablad -->
         <VBox spacing="12.0" styleClass="tarjeta" HBox.hgrow="ALWAYS">
             <children>
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
