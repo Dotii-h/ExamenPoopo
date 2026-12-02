@@ -56,11 +56,10 @@ public class ClientesController {
         clientesFiltrados = new FilteredList<>(listaClientes, p -> true);
         tablaClientes.setItems(clientesFiltrados);
 
-        // Al seleccionar una fila, carga sus datos en el formulario para editar
         tablaClientes.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {
             if (seleccionado != null) {
                 txtRut.setText(seleccionado.getRut());
-                txtRut.setDisable(true); // La clave primaria RUT no se edita directamente
+                txtRut.setDisable(true);
                 txtNombre.setText(seleccionado.getNombreCompleto());
                 txtTelefono.setText(seleccionado.getTelefono());
                 txtDireccion.setText(seleccionado.getDireccionEntrega());
@@ -124,7 +123,6 @@ public class ClientesController {
 
         try {
             if (txtRut.isDisabled()) {
-                // Modo actualización
                 if (clienteRepository.actualizar(cliente)) {
                     mostrarAlerta(Alert.AlertType.INFORMATION, "Cliente actualizado",
                             "Los datos de " + nombre + " se actualizaron correctamente.");
@@ -132,7 +130,6 @@ public class ClientesController {
                     cargarClientesDesdeBD();
                 }
             } else {
-                // Modo registro nuevo
                 if (clienteRepository.buscarPorRut(rut) != null) {
                     Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
                     confirmacion.setTitle("RUT ya registrado");

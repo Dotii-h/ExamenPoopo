@@ -42,12 +42,12 @@ public class PizzaGourmet extends PedidoPizza {
 
     @Override
     public String generarResumenComanda() {
-        return "✨ COMANDA [" + getCodigo() + "] - PIZZA GOURMET\n" +
+        return "COMANDA [" + getCodigo() + "] - OE LA PIZZA GOURMET LISTA A LA ITALIANI\n" +
                 "Tamaño: " + getTamano() + " | Masa: " + getTipoMasa() + " | Cant: " + getCantidad() + "\n" +
                 "Especialidad: " + especialidadAutor + " | Borde: " + bordeRelleno +
                 " | Salsa Especial: " + (salsaEspecial ? "Sí" : "No") + "\n" +
                 "Tiempo estimado: " + calcularTiempoPreparacion() + " min | Estado: " + getEstado() + "\n" +
-                "👉 ¡Marchando especialidad de autor a cocina!";
+                "MIAJAJAJA ";
     }
 
     public String getEspecialidadAutor() { return especialidadAutor; }

@@ -9,26 +9,21 @@ import java.io.IOException;
 
 public class ControladorPrio {
 
-    @FXML
-    private StackPane contenedorCentral;
-
-    @FXML
-    private VBox panelBienvenida;
-
-    @FXML
-    public void mostrarInicio() {
+    @FXML private StackPane contenedorCentral;
+    @FXML private VBox panelBienvenida;
+    @FXML public void mostrarInicio() {
         contenedorCentral.getChildren().setAll(panelBienvenida);
     }
 
-    @FXML
-    public void mostrarPedidos() {
+    @FXML public void mostrarPedidos() {
         cargarVista("pedidos-view.fxml");
     }
 
-    @FXML
-    public void mostrarClientes() {
+    @FXML public void mostrarClientes() {
         cargarVista("clientes-view.fxml");
     }
+
+
 
     private void cargarVista(String nombreFxml) {
         try {
@@ -41,3 +36,6 @@ public class ControladorPrio {
         }
     }
 }
+
+
+// Aqui simplemente ordené algunas cosas nada más

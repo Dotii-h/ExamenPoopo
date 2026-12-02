@@ -33,11 +33,11 @@ public class ComboPromocional extends PedidoPizza {
 
     @Override
     public String generarResumenComanda() {
-        return "🎉 COMANDA [" + getCodigo() + "] - COMBO PROMOCIONAL\n" +
+        return "COMANDA [" + getCodigo() + "] - COMBO PROMOCIONAl (Acumula puntos?)\n" +
                 "Tamaño: " + getTamano() + " | Masa: " + getTipoMasa() + " | Cant: " + getCantidad() + "\n" +
                 "Bebida: " + bebidaIncluida + " | Acompañamiento: " + acompanamiento + " (15% desc. aplicado)\n" +
                 "Tiempo estimado: " + calcularTiempoPreparacion() + " min | Estado: " + getEstado() + "\n" +
-                "👉 ¡Combo listo para preparar y despachar!";
+                "WOMBOO COMBOO";
     }
 
     public String getBebidaIncluida() { return bebidaIncluida; }
