@@ -170,4 +170,4 @@
                                 <TableColumn fx:id="colCliente" prefWidth="140.0" text="Cliente" />
                                 <TableColumn fx:id="colTipo" prefWidth="115.0" text="Tipo" />
                                 <TableColumn fx:id="colEstado" prefWidth="125.0" text="Estado" />
-                                <TableColumn fx:id="colTotal" prefWidth="1
+                                <TableColumn fx:id="colTotal" prefWidth="1"
