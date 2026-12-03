@@ -7,7 +7,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.Spinner?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextArea?>
@@ -22,6 +21,7 @@
 
 <VBox spacing="0.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.lamassa.lamassa.Controller.PedidosController">
     <children>
+        <!-- Barra superior de la vista con espacio para el logo -->
         <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="barra-superior">
             <padding>
                 <Insets bottom="12.0" left="22.0" right="22.0" top="12.0" />
@@ -119,7 +119,7 @@
                                         <Label text="Ingrediente Principal:" />
                                         <ComboBox fx:id="cbIngrediente" maxWidth="1.7976931348623157E308" promptText="Seleccione ingrediente" />
                                         <Label text="Porciones Queso Extra (0-3):" />
-                                        <Spinner fx:id="spQuesoExtra" maxWidth="1.7976931348623157E308" />
+                                        <TextField fx:id="txtQuesoExtra" promptText="0 - 3" />
                                     </children>
                                 </VBox>
 
