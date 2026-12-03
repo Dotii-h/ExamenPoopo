@@ -7,12 +7,12 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class HelloApplication extends Application {
+public class LaMassaApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("visual-pizza.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
+        FXMLLoader fxmlLoader = new FXMLLoader(LaMassaApp.class.getResource("visual-pizza.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 1150, 700);
+        stage.setTitle("Pizzería La Massa");
         stage.setScene(scene);
         stage.show();
     }

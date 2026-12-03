@@ -157,7 +157,6 @@ public class ClientesController {
                     "Ocurrió un problema al guardar el cliente.\nDetalle: " + e.getMessage());
         }
     }
-
     private void limpiarFormulario() {
         txtRut.clear();
         txtRut.setDisable(false);
@@ -167,6 +166,7 @@ public class ClientesController {
         btnGuardarCliente.setText("Guardar Cliente");
         tablaClientes.getSelectionModel().clearSelection();
     }
+
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
         Alert alerta = new Alert(tipo);

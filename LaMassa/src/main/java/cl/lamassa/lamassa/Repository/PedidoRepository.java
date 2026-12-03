@@ -1,7 +1,6 @@
 package cl.lamassa.lamassa.Repository;
 
 import cl.lamassa.lamassa.Clases.Cliente;
-import cl.lamassa.lamassa.Clases.ComboPromocional;
 import cl.lamassa.lamassa.Clases.PedidoPizza;
 import cl.lamassa.lamassa.Clases.PizzaClasica;
 import cl.lamassa.lamassa.Clases.PizzaGourmet;
@@ -42,7 +41,7 @@ public class PedidoRepository {
             ps.setInt(8, pedido.calcularPrecioTotal());
             ps.setInt(9, pedido.calcularTiempoPreparacion());
 
-            // Limpiar campos específicos por defecto
+            // Limpiar campos
             ps.setNull(10, Types.VARCHAR);
             ps.setNull(11, Types.INTEGER);
             ps.setNull(12, Types.VARCHAR);
@@ -58,9 +57,6 @@ public class PedidoRepository {
                 ps.setString(12, gourmet.getEspecialidadAutor());
                 ps.setString(13, gourmet.getBordeRelleno());
                 ps.setBoolean(14, gourmet.isSalsaEspecial());
-            } else if (pedido instanceof ComboPromocional combo) {
-                ps.setString(15, combo.getBebidaIncluida());
-                ps.setString(16, combo.getAcompanamiento());
             }
 
             return ps.executeUpdate() > 0;
@@ -104,11 +100,6 @@ public class PedidoRepository {
                             rs.getString("especialidad_autor"),
                             rs.getString("borde_relleno"),
                             rs.getBoolean("salsa_especial")
-                    );
-                    case "Combo Promocional" -> new ComboPromocional(
-                            codigo, cliente, tamano, tipoMasa, cantidad,
-                            rs.getString("bebida_incluida"),
-                            rs.getString("acompanamiento")
                     );
                     default -> null;
                 };

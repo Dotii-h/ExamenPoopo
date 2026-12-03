@@ -1,7 +1,6 @@
 package cl.lamassa.lamassa.Controller;
 
 import cl.lamassa.lamassa.Clases.Cliente;
-import cl.lamassa.lamassa.Clases.ComboPromocional;
 import cl.lamassa.lamassa.Clases.PedidoPizza;
 import cl.lamassa.lamassa.Clases.PizzaClasica;
 import cl.lamassa.lamassa.Clases.PizzaGourmet;
@@ -110,13 +109,6 @@ public class PedidosController {
                 "Sin Borde Relleno", "Queso Mozzarella", "Queso Crema y Ciboulette", "Ajo y Parmesano"
         ));
 
-        // Opciones Combo
-        cbBebida.setItems(FXCollections.observableArrayList(
-                "Coca-Cola 1.5L", "Coca-Cola Zero 1.5L", "Sprite 1.5L", "Fanta 1.5L", "Jugo Natural 1L"
-        ));
-        cbAcompanamiento.setItems(FXCollections.observableArrayList(
-                "Palitos de Ajo (6 un.)", "Papas Rústicas", "Empanaditas de Queso (5 un.)", "Alitas BBQ (6 un.)"
-        ));
     }
 
     private void configurarPanelesDinamicos() {
@@ -127,17 +119,13 @@ public class PedidosController {
     private void actualizarVisibilidadPaneles(String tipo) {
         boolean esClasica = "Pizza Clásica".equals(tipo);
         boolean esGourmet = "Pizza Gourmet".equals(tipo);
-        boolean esCombo = "Combo Promocional".equals(tipo);
 
         panelClasica.setVisible(esClasica);
         panelClasica.setManaged(esClasica);
 
         panelGourmet.setVisible(esGourmet);
         panelGourmet.setManaged(esGourmet);
-
-        panelCombo.setVisible(esCombo);
-        panelCombo.setManaged(esCombo);
-    }
+            }
 
     private void configurarTabla() {
         colCodigo.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCodigo()));
@@ -230,15 +218,7 @@ public class PedidosController {
                 }
                 return new PizzaGourmet(codigo, cliente, tamano, masa, cantidad, especialidad, borde, chkSalsaEspecial.isSelected());
             }
-            case "Combo Promocional" -> {
-                String bebida = cbBebida.getValue();
-                String acompanamiento = cbAcompanamiento.getValue();
-                if (bebida == null || acompanamiento == null) {
-                    mostrarAlerta(Alert.AlertType.WARNING, "Datos Combo incompletos", "Selecciona bebida y acompañamiento.");
-                    return null;
-                }
-                return new ComboPromocional(codigo, cliente, tamano, masa, cantidad, bebida, acompanamiento);
-            }
+
             default -> {
                 return null;
             }
@@ -290,9 +270,6 @@ public class PedidosController {
             sb.append("Detalle: Especialidad ").append(g.getEspecialidadAutor())
                     .append(" | Borde: ").append(g.getBordeRelleno())
                     .append(" | Salsa Especial: ").append(g.isSalsaEspecial() ? "Sí" : "No").append("\n");
-        } else if (pedido instanceof ComboPromocional combo) {
-            sb.append("Detalle: Bebida ").append(combo.getBebidaIncluida())
-                    .append(" | Acompañamiento: ").append(combo.getAcompanamiento()).append("\n");
         }
 
         sb.append("Tiempo Estimado: ").append(pedido.calcularTiempoPreparacion()).append(" min")
