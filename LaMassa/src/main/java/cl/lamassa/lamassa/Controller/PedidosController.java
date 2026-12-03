@@ -29,7 +29,6 @@ public class PedidosController {
     @FXML private TextField txtQuesoExtra;
     @FXML private VBox panelGourmet;
     @FXML private ComboBox<String> cbEspecialidad;
-    @FXML private ComboBox<String> cbBorde;
     @FXML private CheckBox chkSalsaEspecial;
     @FXML private Button btnRegistrarPedido;
     @FXML private Button btnAvanzarEstado;
@@ -63,12 +62,12 @@ public class PedidosController {
     }
 
     private void configurarCombos() {
-        cbTamano.setItems(FXCollections.observableArrayList("Personal", "Mediana", "Familiar"));
-        cbMasa.setItems(FXCollections.observableArrayList("Tradicional", "Delgada", "A la Piedra", "Integral"));
+        cbTamano.setItems(FXCollections.observableArrayList("Mediana", "Familiar"));
+        cbMasa.setItems(FXCollections.observableArrayList("Tradicional", "Delgada"));
         cbTipoPedido.setItems(FXCollections.observableArrayList("Clásica", "Gourmet"));
-        cbIngrediente.setItems(FXCollections.observableArrayList("Pepperoni", "Jamón Serrano", "Champiñones", "Napolitana", "Pollo BBQ"));
-        cbEspecialidad.setItems(FXCollections.observableArrayList("Cuatro Quesos Trufada", "Prosciutto & Rúcula", "Salmón Ahumado", "Michi Suprema"));
-        cbBorde.setItems(FXCollections.observableArrayList("Sin relleno", "Queso Mozzarella", "Queso Crema & Ciboulette"));
+        cbIngrediente.setItems(FXCollections.observableArrayList("Pepperoni", "Jamón Serrano", "Champiñones", "Napolitana"));
+        cbEspecialidad.setItems(FXCollections.observableArrayList("Cuatro Quesos Cuatro patas", "Salmón Ahumado al churu", "Michi Suprema"));
+        //se elimina borde totalmente
 
         cbTipoPedido.setValue("Clásica");
         txtCantidad.setText("1");
@@ -108,7 +107,7 @@ public class PedidosController {
         String masa = cbMasa.getValue();
         String tipo = cbTipoPedido.getValue();
 
-        if (cliente == null || tamano == null || masa == null || tipo == null || !codigo.matches("[A-Z]{3}-\\d{4}")) {
+        if (cliente == null || tamano == null || masa == null || tipo == null || !esCodigoValido(codigo)) {
             mostrarAlerta(Alert.AlertType.WARNING, "Datos incompletos", "Verifica cliente, tamaño, masa y código (formato AAA-0000).");
             return;
         }
@@ -129,12 +128,11 @@ public class PedidosController {
             nuevoPedido = new PizzaClasica(codigo, cliente, tamano, masa, cantidad, ingrediente, quesoExtra);
         } else {
             String especialidad = cbEspecialidad.getValue();
-            String borde = cbBorde.getValue();
-            if (especialidad == null || borde == null) {
+            if (especialidad == null) {
                 mostrarAlerta(Alert.AlertType.WARNING, "Faltan opciones", "Selecciona especialidad y borde relleno.");
                 return;
             }
-            nuevoPedido = new PizzaGourmet(codigo, cliente, tamano, masa, cantidad, especialidad, borde, chkSalsaEspecial.isSelected());
+            nuevoPedido = new PizzaGourmet(codigo, cliente, tamano, masa, cantidad, especialidad, chkSalsaEspecial.isSelected());
         }
 
         try {
@@ -189,6 +187,26 @@ public class PedidosController {
         chkSalsaEspecial.setSelected(false);
     }
 
+    private boolean esCodigoValido(String codigo) {
+        if (codigo.length() != 8) {
+            return false;
+        }
+        for (int i = 0; i < 3; i++) {
+            if (!Character.isUpperCase(codigo.charAt(i))) {
+                return false;
+            }
+        }
+        if (codigo.charAt(3) != '-') {
+            return false;
+        }
+        for (int i = 4; i < 8; i++) {
+            if (!Character.isDigit(codigo.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
         Alert alert = new Alert(tipo);
         alert.setTitle(titulo);
@@ -197,3 +215,4 @@ public class PedidosController {
         alert.showAndWait();
     }
 }
+

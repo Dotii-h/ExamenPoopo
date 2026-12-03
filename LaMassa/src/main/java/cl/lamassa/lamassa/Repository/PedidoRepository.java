@@ -89,7 +89,6 @@ public class PedidoRepository {
                     pedido = new PizzaGourmet(
                             codigo, cliente, tamano, masa, cantidad,
                             rs.getString("especialidad"),
-                            rs.getString("borde_relleno"),
                             rs.getBoolean("salsa_especial")
                     );
                 }
