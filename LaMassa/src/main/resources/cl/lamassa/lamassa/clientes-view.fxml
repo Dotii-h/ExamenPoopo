@@ -16,7 +16,6 @@
 
 <VBox spacing="0.0" style="-fx-font-family: 'Georgia', serif;" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.lamassa.lamassa.Controller.ClientesController">
     <children>
-        <!-- Barra superior de la vista con espacio para el logo -->
         <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="barra-superior">
             <padding>
                 <Insets bottom="12.0" left="22.0" right="22.0" top="12.0" />
@@ -36,8 +35,6 @@
                 <Pane HBox.hgrow="ALWAYS" />
             </children>
         </HBox>
-
-        <!-- Contenedor principal dividido: Formulario + Tabla -->
         <HBox spacing="24.0" VBox.vgrow="ALWAYS">
             <padding>
                 <Insets bottom="22.0" left="22.0" right="22.0" top="22.0" />
