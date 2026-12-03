@@ -29,7 +29,7 @@
             <children>
                 <ImageView fx:id="imgLogoPedidos" fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@imagenes/logo.jpg" />
+                        <Image url="@imagenes/logoenano2try.png" />
                     </image>
                 </ImageView>
                 <VBox spacing="2.0">
