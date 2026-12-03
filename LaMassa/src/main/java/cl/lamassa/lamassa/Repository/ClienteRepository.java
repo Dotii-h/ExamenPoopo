@@ -2,7 +2,6 @@ package cl.lamassa.lamassa.Repository;
 
 import cl.lamassa.lamassa.Clases.Cliente;
 import cl.lamassa.lamassa.Conexion.ConexionBD;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -12,11 +11,7 @@ import java.util.List;
 
 public class ClienteRepository {
 
-    private final ConexionBD conexionBD;
-
-    public ClienteRepository() {
-        this.conexionBD = new ConexionBD();
-    }
+    private final ConexionBD conexionBD = new ConexionBD();
 
     public boolean guardar(Cliente cliente) throws SQLException {
         String sql = "INSERT INTO clientes (rut, nombre_completo, telefono, direccion_entrega) VALUES (?, ?, ?, ?)";
@@ -28,25 +23,6 @@ public class ClienteRepository {
             ps.setString(4, cliente.getDireccionEntrega());
             return ps.executeUpdate() > 0;
         }
-    }
-
-    public Cliente buscarPorRut(String rut) throws SQLException {
-        String sql = "SELECT rut, nombre_completo, telefono, direccion_entrega FROM clientes WHERE rut = ?";
-        try (Connection conn = conexionBD.getConexion();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, rut);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return new Cliente(
-                            rs.getString("rut"),
-                            rs.getString("nombre_completo"),
-                            rs.getString("telefono"),
-                            rs.getString("direccion_entrega")
-                    );
-                }
-            }
-        }
-        return null;
     }
 
     public List<Cliente> listarTodos() throws SQLException {

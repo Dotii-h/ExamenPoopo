@@ -11,49 +11,27 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Spinner;
-import javafx.scene.control.SpinnerValueFactory;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
-import javafx.util.StringConverter;
 
 import java.sql.SQLException;
 
 public class PedidosController {
-    // Intentaré separar cada uno para que se vea ordenado
+
     @FXML private ComboBox<Cliente> cbCliente;
     @FXML private TextField txtCodigo;
-    @FXML private Spinner<Integer> spCantidad;
+    @FXML private TextField txtCantidad;
     @FXML private ComboBox<String> cbTamano;
     @FXML private ComboBox<String> cbMasa;
     @FXML private ComboBox<String> cbTipoPedido;
-
-    // este es para la pizza clasica
     @FXML private VBox panelClasica;
     @FXML private ComboBox<String> cbIngrediente;
-    @FXML private Spinner<Integer> spQuesoExtra;
-
-    // pizza gourmet
+    @FXML private TextField txtQuesoExtra;
     @FXML private VBox panelGourmet;
     @FXML private ComboBox<String> cbEspecialidad;
     @FXML private ComboBox<String> cbBorde;
     @FXML private CheckBox chkSalsaEspecial;
-
-    // combo
-    @FXML private VBox panelCombo;
-    @FXML private ComboBox<String> cbBebida;
-    @FXML private ComboBox<String> cbAcompanamiento;
-
     @FXML private Button btnRegistrarPedido;
-
-    // Cocina y comanda
     @FXML private Button btnAvanzarEstado;
     @FXML private TableView<PedidoPizza> tablaPedidos;
     @FXML private TableColumn<PedidoPizza, String> colCodigo;
@@ -63,267 +41,159 @@ public class PedidosController {
     @FXML private TableColumn<PedidoPizza, Number> colTotal;
     @FXML private TextArea txtComanda;
 
-    private final ClienteRepository clienteRepository = new ClienteRepository();
-    private final PedidoRepository pedidoRepository = new PedidoRepository();
+    private final PedidoRepository pedidoRepo = new PedidoRepository();
+    private final ClienteRepository clienteRepo = new ClienteRepository();
     private final ObservableList<PedidoPizza> listaPedidos = FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
-        configurarCombosYSpinners();
-        configurarPanelesDinamicos();
+        configurarCombos();
         configurarTabla();
-        configurarEventos();
-        cargarDatosDesdeBD();
-    }
+        cargarDatosIniciales();
 
-    private void configurarCombosYSpinners() {
-        cbCliente.setConverter(new StringConverter<>() {
-            @Override
-            public String toString(Cliente c) {
-                return (c == null) ? "" : c.getRut() + " - " + c.getNombreCompleto();
-            }
+        cbTipoPedido.setOnAction(e -> actualizarPanelesTipo());
+        btnRegistrarPedido.setOnAction(e -> registrarPedido());
+        btnAvanzarEstado.setOnAction(e -> avanzarEstadoSeleccionado());
 
-            @Override
-            public Cliente fromString(String string) {
-                return null;
-            }
+        tablaPedidos.getSelectionModel().selectedItemProperty().addListener((obs, ant, sel) -> {
+            txtComanda.setText(sel != null ? sel.generarResumenComanda() : "");
         });
 
-        spCantidad.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 10, 1));
-        spQuesoExtra.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 3, 0));
+        actualizarPanelesTipo();
+    }
 
-        cbTamano.setItems(FXCollections.observableArrayList("Individual", "Mediana", "Familiar", "XL"));
+    private void configurarCombos() {
+        cbTamano.setItems(FXCollections.observableArrayList("Personal", "Mediana", "Familiar"));
         cbMasa.setItems(FXCollections.observableArrayList("Tradicional", "Delgada", "A la Piedra", "Integral"));
-        cbTipoPedido.setItems(FXCollections.observableArrayList("Pizza Clásica", "Pizza Gourmet", "Combo Promocional"));
+        cbTipoPedido.setItems(FXCollections.observableArrayList("Clásica", "Gourmet"));
+        cbIngrediente.setItems(FXCollections.observableArrayList("Pepperoni", "Jamón Serrano", "Champiñones", "Napolitana", "Pollo BBQ"));
+        cbEspecialidad.setItems(FXCollections.observableArrayList("Cuatro Quesos Trufada", "Prosciutto & Rúcula", "Salmón Ahumado", "Michi Suprema"));
+        cbBorde.setItems(FXCollections.observableArrayList("Sin relleno", "Queso Mozzarella", "Queso Crema & Ciboulette"));
 
-        // Opciones Clásica
-        cbIngrediente.setItems(FXCollections.observableArrayList(
-                "Pepperoni", "Jamón Serrano", "Champiñones", "Napolitana", "Pollo BBQ", "Cuatro Quesos"
-        ));
-
-        // Opciones Gourmet
-        cbEspecialidad.setItems(FXCollections.observableArrayList(
-                "Trufa Negra y Burrata", "Prosciutto y Rúcula", "Salmón Ahumado y Alcaparras", "Pera, Gorgonzola y Nueces"
-        ));
-        cbBorde.setItems(FXCollections.observableArrayList(
-                "Sin Borde Relleno", "Queso Mozzarella", "Queso Crema y Ciboulette", "Ajo y Parmesano"
-        ));
-
+        cbTipoPedido.setValue("Clásica");
+        txtCantidad.setText("1");
+        txtQuesoExtra.setText("0");
     }
-
-    private void configurarPanelesDinamicos() {
-        actualizarVisibilidadPaneles(null);
-        cbTipoPedido.valueProperty().addListener((obs, anterior, seleccion) -> actualizarVisibilidadPaneles(seleccion));
-    }
-
-    private void actualizarVisibilidadPaneles(String tipo) {
-        boolean esClasica = "Pizza Clásica".equals(tipo);
-        boolean esGourmet = "Pizza Gourmet".equals(tipo);
-
-        panelClasica.setVisible(esClasica);
-        panelClasica.setManaged(esClasica);
-
-        panelGourmet.setVisible(esGourmet);
-        panelGourmet.setManaged(esGourmet);
-            }
 
     private void configurarTabla() {
-        colCodigo.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCodigo()));
-        colCliente.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCliente().getNombreCompleto()));
-        colTipo.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getTipoPedido()));
-        colEstado.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEstado()));
-        colTotal.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().calcularPrecioTotal()));
-
+        colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
+        colCliente.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCliente().getNombreCompleto()));
+        colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipoPedido()));
+        colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado()));
+        colTotal.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().calcularPrecioTotal()));
         tablaPedidos.setItems(listaPedidos);
-
-        tablaPedidos.getSelectionModel().selectedItemProperty().addListener((obs, anterior, pedido) -> {
-            if (pedido != null) {
-                mostrarComanda(pedido);
-            } else {
-                txtComanda.clear();
-            }
-        });
     }
 
-    private void configurarEventos() {
-        btnRegistrarPedido.setOnAction(e -> registrarPedido());
-        btnAvanzarEstado.setOnAction(e -> avanzarEstadoPedido());
-    }
-
-    public void cargarDatosDesdeBD() {
+    private void cargarDatosIniciales() {
         try {
-            cbCliente.setItems(FXCollections.observableArrayList(clienteRepository.listarTodos()));
-            listaPedidos.setAll(pedidoRepository.listarTodos());
+            cbCliente.setItems(FXCollections.observableArrayList(clienteRepo.listarTodos()));
+            listaPedidos.setAll(pedidoRepo.listarTodos());
         } catch (SQLException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error de Conexión MySQL",
-                    "No se pudieron cargar los datos desde la base de datos.\nDetalle: " + e.getMessage());
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos", "No se pudieron cargar los datos: " + e.getMessage());
         }
+    }
+
+    private void actualizarPanelesTipo() {
+        boolean esClasica = "Clásica".equals(cbTipoPedido.getValue());
+        panelClasica.setVisible(esClasica);
+        panelClasica.setManaged(esClasica);
+        panelGourmet.setVisible(!esClasica);
+        panelGourmet.setManaged(!esClasica);
     }
 
     private void registrarPedido() {
         Cliente cliente = cbCliente.getValue();
         String codigo = txtCodigo.getText().trim().toUpperCase();
-        Integer cantidad = spCantidad.getValue();
         String tamano = cbTamano.getValue();
         String masa = cbMasa.getValue();
         String tipo = cbTipoPedido.getValue();
 
-        if (cliente == null || codigo.isEmpty() || tamano == null || masa == null || tipo == null) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Datos incompletos",
-                    "Selecciona cliente, código, tamaño, tipo de masa y tipo de pedido.");
+        if (cliente == null || tamano == null || masa == null || tipo == null || !codigo.matches("[A-Z]{3}-\\d{4}")) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Datos incompletos", "Verifica cliente, tamaño, masa y código (formato AAA-0000).");
             return;
         }
 
-        if (!esCodigoValido(codigo)) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Formato de código inválido",
-                    "El código debe seguir el formato AAA-0000 (ej. PIZ-0001).");
-            return;
-        }
+        int cantidad = leerEntero(txtCantidad.getText(), 1, 10, "La cantidad debe ser un número entre 1 y 10.");
+        if (cantidad == -1) return;
 
-        PedidoPizza nuevoPedido = construirPedidoPorTipo(codigo, cliente, tamano, masa, cantidad, tipo);
-        if (nuevoPedido == null) {
-            return;
+        PedidoPizza nuevoPedido;
+        if ("Clásica".equals(tipo)) {
+            String ingrediente = cbIngrediente.getValue();
+            if (ingrediente == null) {
+                mostrarAlerta(Alert.AlertType.WARNING, "Falta ingrediente", "Selecciona un ingrediente principal.");
+                return;
+            }
+            int quesoExtra = leerEntero(txtQuesoExtra.getText(), 0, 3, "El queso extra debe ser un número entre 0 y 3.");
+            if (quesoExtra == -1) return;
+
+            nuevoPedido = new PizzaClasica(codigo, cliente, tamano, masa, cantidad, ingrediente, quesoExtra);
+        } else {
+            String especialidad = cbEspecialidad.getValue();
+            String borde = cbBorde.getValue();
+            if (especialidad == null || borde == null) {
+                mostrarAlerta(Alert.AlertType.WARNING, "Faltan opciones", "Selecciona especialidad y borde relleno.");
+                return;
+            }
+            nuevoPedido = new PizzaGourmet(codigo, cliente, tamano, masa, cantidad, especialidad, borde, chkSalsaEspecial.isSelected());
         }
 
         try {
-            if (pedidoRepository.guardar(nuevoPedido)) {
-                mostrarAlerta(Alert.AlertType.INFORMATION, "Pedido registrado",
-                        "Pedido " + codigo + " guardado.\nTotal: $" + nuevoPedido.calcularPrecioTotal()
-                                + " | Tiempo estimado: " + nuevoPedido.calcularTiempoPreparacion() + " min.");
-                limpiarFormulario();
-                cargarDatosDesdeBD();
-            }
+            pedidoRepo.guardar(nuevoPedido);
+            listaPedidos.add(nuevoPedido);
+            limpiarFormulario();
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Pedido Registrado", "Orden " + codigo + " ingresada a cocina.");
         } catch (SQLException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error al guardar pedido",
-                    "Verifica que el código no esté repetido.\nDetalle: " + e.getMessage());
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al guardar", e.getMessage());
         }
     }
 
-    private PedidoPizza construirPedidoPorTipo(String codigo, Cliente cliente, String tamano, String masa, int cantidad, String tipo) {
-        switch (tipo) {
-            case "Pizza Clásica" -> {
-                String ingrediente = cbIngrediente.getValue();
-                if (ingrediente == null) {
-                    mostrarAlerta(Alert.AlertType.WARNING, "Falta ingrediente", "Selecciona el ingrediente principal.");
-                    return null;
-                }
-                return new PizzaClasica(codigo, cliente, tamano, masa, cantidad, ingrediente, spQuesoExtra.getValue());
-            }
-            case "Pizza Gourmet" -> {
-                String especialidad = cbEspecialidad.getValue();
-                String borde = cbBorde.getValue();
-                if (especialidad == null || borde == null) {
-                    mostrarAlerta(Alert.AlertType.WARNING, "Datos Gourmet incompletos", "Selecciona especialidad de autor y borde relleno.");
-                    return null;
-                }
-                return new PizzaGourmet(codigo, cliente, tamano, masa, cantidad, especialidad, borde, chkSalsaEspecial.isSelected());
-            }
-
-            default -> {
-                return null;
-            }
-        }
-    }
-
-    private void avanzarEstadoPedido() {
+    private void avanzarEstadoSeleccionado() {
         PedidoPizza seleccionado = tablaPedidos.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Sin selección", "Selecciona un pedido de la tabla para avanzar su estado.");
+            mostrarAlerta(Alert.AlertType.WARNING, "Sin selección", "Selecciona un pedido de la tabla.");
             return;
         }
 
-        String siguienteEstado = switch (seleccionado.getEstado()) {
+        String siguiente = switch (seleccionado.getEstado()) {
             case "Recibido" -> "En Horno";
-            case "En Horno" -> "Listo";
-            case "Listo" -> "Entregado";
-            default -> null;
+            case "En Horno" -> "Listo para Entrega";
+            case "Listo para Entrega" -> "Entregado";
+            default -> "Entregado";
         };
 
-        if (siguienteEstado == null) {
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Pedido finalizado", "Este pedido ya fue marcado como Entregado.");
-            return;
-        }
-
         try {
-            if (pedidoRepository.actualizarEstado(seleccionado.getCodigo(), siguienteEstado)) {
-                seleccionado.setEstado(siguienteEstado);
-                tablaPedidos.refresh();
-                mostrarComanda(seleccionado);
-            }
+            pedidoRepo.actualizarEstado(seleccionado.getCodigo(), siguiente);
+            seleccionado.setEstado(siguiente);
+            tablaPedidos.refresh();
+            txtComanda.setText(seleccionado.generarResumenComanda());
         } catch (SQLException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error al actualizar estado", e.getMessage());
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al actualizar", e.getMessage());
         }
     }
 
-    private void mostrarComanda(PedidoPizza pedido) {
-        StringBuilder sb = new StringBuilder();
-        sb.append("COMANDA #").append(pedido.getCodigo()).append(" [").append(pedido.getEstado().toUpperCase()).append("]\n");
-        sb.append("Cliente: ").append(pedido.getCliente().getNombreCompleto())
-                .append(" (").append(pedido.getCliente().getDireccionEntrega()).append(")\n");
-        sb.append("Producto: ").append(pedido.getCantidad()).append("x ").append(pedido.getTipoPedido())
-                .append(" | Tamaño: ").append(pedido.getTamano()).append(" | Masa: ").append(pedido.getTipoMasa()).append("\n");
-
-        if (pedido instanceof PizzaClasica c) {
-            sb.append("Detalle: Ingrediente ").append(c.getIngredientePrincipal())
-                    .append(" | Queso Extra: ").append(c.getPorcionesQuesoExtra()).append(" porciones\n");
-        } else if (pedido instanceof PizzaGourmet g) {
-            sb.append("Detalle: Especialidad ").append(g.getEspecialidadAutor())
-                    .append(" | Borde: ").append(g.getBordeRelleno())
-                    .append(" | Salsa Especial: ").append(g.isSalsaEspecial() ? "Sí" : "No").append("\n");
+    private int leerEntero(String texto, int min, int max, String mensajeError) {
+        try {
+            int valor = Integer.parseInt(texto.trim());
+            if (valor < min || valor > max) throw new NumberFormatException();
+            return valor;
+        } catch (NumberFormatException e) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Valor inválido", mensajeError);
+            return -1;
         }
-
-        sb.append("Tiempo Estimado: ").append(pedido.calcularTiempoPreparacion()).append(" min")
-                .append("  |  TOTAL: $").append(pedido.calcularPrecioTotal());
-
-        txtComanda.setText(sb.toString());
     }
 
-        //Limpia todas las cosas
     private void limpiarFormulario() {
         txtCodigo.clear();
-        spCantidad.getValueFactory().setValue(1);
-        cbTamano.getSelectionModel().clearSelection();
-        cbMasa.getSelectionModel().clearSelection();
-        cbTipoPedido.getSelectionModel().clearSelection();
-        cbIngrediente.getSelectionModel().clearSelection();
-        spQuesoExtra.getValueFactory().setValue(0);
-        cbEspecialidad.getSelectionModel().clearSelection();
-        cbBorde.getSelectionModel().clearSelection();
+        txtCantidad.setText("1");
+        txtQuesoExtra.setText("0");
         chkSalsaEspecial.setSelected(false);
-        cbBebida.getSelectionModel().clearSelection();
-        cbAcompanamiento.getSelectionModel().clearSelection();
-    }
-
-    //Para validar el codigo de la pizza
-    private boolean esCodigoValido(String codigo) {
-        if (codigo.length() != 8) {
-            return false;
-        }
-
-        for (int i = 0; i < 3; i++) {
-            if (!Character.isUpperCase(codigo.charAt(i))) {
-                return false;
-            }
-        }
-
-        if (codigo.charAt(3) != '-') {
-            return false;
-        }
-
-        for (int i = 4; i < 8; i++) {
-            if (!Character.isDigit(codigo.charAt(i))) {
-                return false;
-            }
-        }
-
-        return true;
     }
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
-        Alert alerta = new Alert(tipo);
-        alerta.setTitle(titulo);
-        alerta.setHeaderText(null);
-        alerta.setContentText(mensaje);
-        alerta.showAndWait();
+        Alert alert = new Alert(tipo);
+        alert.setTitle(titulo);
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        alert.showAndWait();
     }
 }

@@ -4,10 +4,6 @@ public class PizzaClasica extends PedidoPizza {
     private String ingredientePrincipal;
     private int porcionesQuesoExtra;
 
-    public PizzaClasica() {
-        super();
-    }
-
     public PizzaClasica(String codigo, Cliente cliente, String tamano, String tipoMasa, int cantidad,
                         String ingredientePrincipal, int porcionesQuesoExtra) {
         super(codigo, cliente, tamano, tipoMasa, cantidad);

@@ -5,10 +5,6 @@ public class PizzaGourmet extends PedidoPizza {
     private String bordeRelleno;
     private boolean salsaEspecial;
 
-    public PizzaGourmet() {
-        super();
-    }
-
     public PizzaGourmet(String codigo, Cliente cliente, String tamano, String tipoMasa, int cantidad,
                         String especialidadAutor, String bordeRelleno, boolean salsaEspecial) {
         super(codigo, cliente, tamano, tipoMasa, cantidad);

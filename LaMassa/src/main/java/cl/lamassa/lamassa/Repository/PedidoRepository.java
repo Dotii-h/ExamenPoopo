@@ -5,70 +5,60 @@ import cl.lamassa.lamassa.Clases.PedidoPizza;
 import cl.lamassa.lamassa.Clases.PizzaClasica;
 import cl.lamassa.lamassa.Clases.PizzaGourmet;
 import cl.lamassa.lamassa.Conexion.ConexionBD;
-
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Types;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class PedidoRepository {
 
-    private final ConexionBD conexionBD;
+    private final ConexionBD conexionBD = new ConexionBD();
 
-    public PedidoRepository() {
-        this.conexionBD = new ConexionBD();
-    }
-
-    public boolean guardar(PedidoPizza pedido) throws SQLException {
-        String sql = "INSERT INTO pedidos (codigo, rut_cliente, tipo_pedido, tamano, tipo_masa, cantidad, estado, " +
-                "precio_total, tiempo_preparacion, ingrediente_principal, porciones_queso_extra, " +
-                "especialidad_autor, borde_relleno, salsa_especial, bebida_incluida, acompanamiento) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    public void guardar(PedidoPizza pedido) throws SQLException {
+        String sql = """
+            INSERT INTO pedidos (
+                codigo, rut_cliente, cantidad, tamano, tipo_masa, tipo_pedido, estado,
+                ingrediente, queso_extra, especialidad, borde_relleno, salsa_especial, total
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """;
 
         try (Connection conn = conexionBD.getConexion();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, pedido.getCodigo());
             ps.setString(2, pedido.getCliente().getRut());
-            ps.setString(3, pedido.getTipoPedido());
+            ps.setInt(3, pedido.getCantidad());
             ps.setString(4, pedido.getTamano());
             ps.setString(5, pedido.getTipoMasa());
-            ps.setInt(6, pedido.getCantidad());
             ps.setString(7, pedido.getEstado());
-            ps.setInt(8, pedido.calcularPrecioTotal());
-            ps.setInt(9, pedido.calcularTiempoPreparacion());
-
-            // Limpiar campos
-            ps.setNull(10, Types.VARCHAR);
-            ps.setNull(11, Types.INTEGER);
-            ps.setNull(12, Types.VARCHAR);
-            ps.setNull(13, Types.VARCHAR);
-            ps.setNull(14, Types.TINYINT);
-            ps.setNull(15, Types.VARCHAR);
-            ps.setNull(16, Types.VARCHAR);
+            ps.setInt(13, pedido.calcularPrecioTotal());
 
             if (pedido instanceof PizzaClasica clasica) {
-                ps.setString(10, clasica.getIngredientePrincipal());
-                ps.setInt(11, clasica.getPorcionesQuesoExtra());
+                ps.setString(6, "CLASICA");
+                ps.setString(8, clasica.getIngredientePrincipal());
+                ps.setInt(9, clasica.getPorcionesQuesoExtra());
+                ps.setNull(10, Types.VARCHAR);
+                ps.setNull(11, Types.VARCHAR);
+                ps.setNull(12, Types.TINYINT);
             } else if (pedido instanceof PizzaGourmet gourmet) {
-                ps.setString(12, gourmet.getEspecialidadAutor());
-                ps.setString(13, gourmet.getBordeRelleno());
-                ps.setBoolean(14, gourmet.isSalsaEspecial());
+                ps.setString(6, "GOURMET");
+                ps.setNull(8, Types.VARCHAR);
+                ps.setNull(9, Types.INTEGER);
+                ps.setString(10, gourmet.getEspecialidadAutor());
+                ps.setString(11, gourmet.getBordeRelleno());
+                ps.setBoolean(12, gourmet.isSalsaEspecial());
             }
 
-            return ps.executeUpdate() > 0;
+            ps.executeUpdate();
         }
     }
 
     public List<PedidoPizza> listarTodos() throws SQLException {
         List<PedidoPizza> lista = new ArrayList<>();
-        String sql = "SELECT p.*, c.nombre_completo, c.telefono, c.direccion_entrega " +
-                "FROM pedidos p " +
-                "INNER JOIN clientes c ON p.rut_cliente = c.rut " +
-                "ORDER BY p.codigo ASC";
+        String sql = """
+            SELECT p.*, c.nombre_completo, c.telefono, c.direccion_entrega
+            FROM pedidos p
+            INNER JOIN clientes c ON p.rut_cliente = c.rut
+            """;
 
         try (Connection conn = conexionBD.getConexion();
              PreparedStatement ps = conn.prepareStatement(sql);
@@ -83,52 +73,40 @@ public class PedidoRepository {
                 );
 
                 String codigo = rs.getString("codigo");
-                String tipoPedido = rs.getString("tipo_pedido");
                 String tamano = rs.getString("tamano");
-                String tipoMasa = rs.getString("tipo_masa");
+                String masa = rs.getString("tipo_masa");
                 int cantidad = rs.getInt("cantidad");
-                String estado = rs.getString("estado");
+                String tipo = rs.getString("tipo_pedido");
 
-                PedidoPizza pedido = switch (tipoPedido) {
-                    case "Pizza Clásica" -> new PizzaClasica(
-                            codigo, cliente, tamano, tipoMasa, cantidad,
-                            rs.getString("ingrediente_principal"),
-                            rs.getInt("porciones_queso_extra")
+                PedidoPizza pedido;
+                if ("CLASICA".equalsIgnoreCase(tipo)) {
+                    pedido = new PizzaClasica(
+                            codigo, cliente, tamano, masa, cantidad,
+                            rs.getString("ingrediente"),
+                            rs.getInt("queso_extra")
                     );
-                    case "Pizza Gourmet" -> new PizzaGourmet(
-                            codigo, cliente, tamano, tipoMasa, cantidad,
-                            rs.getString("especialidad_autor"),
+                } else {
+                    pedido = new PizzaGourmet(
+                            codigo, cliente, tamano, masa, cantidad,
+                            rs.getString("especialidad"),
                             rs.getString("borde_relleno"),
                             rs.getBoolean("salsa_especial")
                     );
-                    default -> null;
-                };
-
-                if (pedido != null) {
-                    pedido.setEstado(estado);
-                    lista.add(pedido);
                 }
+                pedido.setEstado(rs.getString("estado"));
+                lista.add(pedido);
             }
         }
         return lista;
     }
 
-    public boolean actualizarEstado(String codigo, String nuevoEstado) throws SQLException {
+    public void actualizarEstado(String codigo, String nuevoEstado) throws SQLException {
         String sql = "UPDATE pedidos SET estado = ? WHERE codigo = ?";
         try (Connection conn = conexionBD.getConexion();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, nuevoEstado);
             ps.setString(2, codigo);
-            return ps.executeUpdate() > 0;
-        }
-    }
-
-    public boolean eliminar(String codigo) throws SQLException {
-        String sql = "DELETE FROM pedidos WHERE codigo = ?";
-        try (Connection conn = conexionBD.getConexion();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, codigo);
-            return ps.executeUpdate() > 0;
+            ps.executeUpdate();
         }
     }
 }
