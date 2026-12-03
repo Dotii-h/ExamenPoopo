@@ -174,7 +174,7 @@ public class PedidosController {
             return;
         }
 
-        if (!codigo.matches("[A-Z]{3}-\\d{4}")) {
+        if (!esCodigoValido(codigo)) {
             mostrarAlerta(Alert.AlertType.WARNING, "Formato de código inválido",
                     "El código debe seguir el formato AAA-0000 (ej. PIZ-0001).");
             return;
@@ -292,6 +292,31 @@ public class PedidosController {
         chkSalsaEspecial.setSelected(false);
         cbBebida.getSelectionModel().clearSelection();
         cbAcompanamiento.getSelectionModel().clearSelection();
+    }
+
+    //Para validar el codigo de la pizza
+    private boolean esCodigoValido(String codigo) {
+        if (codigo.length() != 8) {
+            return false;
+        }
+
+        for (int i = 0; i < 3; i++) {
+            if (!Character.isUpperCase(codigo.charAt(i))) {
+                return false;
+            }
+        }
+
+        if (codigo.charAt(3) != '-') {
+            return false;
+        }
+
+        for (int i = 4; i < 8; i++) {
+            if (!Character.isDigit(codigo.charAt(i))) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
