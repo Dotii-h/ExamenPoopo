@@ -170,4 +170,22 @@
                                 <TableColumn fx:id="colCliente" prefWidth="140.0" text="Cliente" />
                                 <TableColumn fx:id="colTipo" prefWidth="115.0" text="Tipo" />
                                 <TableColumn fx:id="colEstado" prefWidth="125.0" text="Estado" />
-                                <TableColumn fx:id="colTotal" prefWidth="1"
+                                <TableColumn fx:id="colTotal" prefWidth="105.0" text="Total ($)" />
+                            </columns>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                            </columnResizePolicy>
+                        </TableView>
+
+                        <VBox spacing="6.0">
+                            <children>
+                                <Label style="-fx-font-weight: bold;" text="Comanda de Cocina (Detalle Técnico):" />
+                                <TextArea fx:id="txtComanda" editable="false" prefHeight="135.0" promptText="Seleccione un pedido de la tabla para ver su comanda y tiempo estimado..." />
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</VBox>
