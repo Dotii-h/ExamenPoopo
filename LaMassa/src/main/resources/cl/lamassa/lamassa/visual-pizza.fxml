@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
@@ -11,63 +12,67 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- Esta será la vista principal, como de bienvenida -->
+<!-- Vista principal de bienvenida - Michi Pizzería La Massa -->
 
-<BorderPane prefHeight="700.0" prefWidth="1150.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.lamassa.lamassa.Controller.ControladorPrio">
+<BorderPane prefHeight="700.0" prefWidth="1150.0" style="-fx-font-family: 'Georgia', serif;" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.lamassa.lamassa.Controller.ControladorPrio">
 
-    <!-- barra -->
+    <!-- Barra Superior -->
     <top>
         <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="barra-superior" BorderPane.alignment="CENTER">
             <children>
-                <!-- aca hay espacio para el logo -->
-                <ImageView fx:id="imgLogoBarra" fitHeight="42.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true" />
+                <ImageView fx:id="imgLogoBarra" fitHeight="42.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@imagenes/logoenano2try.png" />
+               </image></ImageView>
                 <VBox>
                     <children>
-                        <Label styleClass="titulo-principal" text="Pizzería La Massa" />
-                        <Label styleClass="subtitulo-barra" text="HORNO ARTESANAL • GESTIÓN DE PEDIDOS" />
-                    </children>
+                        <Label style="-fx-font-family: 'Georgia', serif; -fx-font-size: 22px; -fx-font-weight: bold;" styleClass="titulo-principal" text="Pizzería La Massa" />
+                        <Label style="-fx-font-family: 'Georgia', serif; -fx-font-size: 13px;" styleClass="subtitulo-barra" text="En la michi pizzería todo se amasa a patita" />                    </children>
                 </VBox>
                 <Pane HBox.hgrow="ALWAYS" />
-                <Label fx:id="lblEstadoBD" style="-fx-text-fill: #FFFFFF; -fx-font-weight: bold;" text="● Sistema Activo" />
+                <Label fx:id="lblEstadoBD" style="-fx-font-family: 'Georgia', serif; -fx-text-fill: #FFFFFF; -fx-font-weight: bold;" text="● Sistema Activo" />
             </children>
         </HBox>
     </top>
 
-    <!-- menu -->
+    <!-- Menú Lateral -->
     <left>
         <VBox prefWidth="215.0" spacing="10.0" styleClass="menu-lateral" BorderPane.alignment="CENTER">
             <children>
-                <Label style="-fx-text-fill: #A1A1AA; -fx-font-size: 11px; -fx-font-weight: bold;" text="NAVEGACIÓN" />
-                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#mostrarInicio" styleClass="boton-menu" text="Inicio" />
-                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#mostrarPedidos" styleClass="boton-menu" text="Pedidos y Cocina" />
-                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#mostrarClientes" styleClass="boton-menu" text="Gestión de Clientes" />
+                <Label style="-fx-font-family: 'Georgia', serif; -fx-text-fill: #A1A1AA; -fx-font-size: 11px; -fx-font-weight: bold;" text="NAVEGACIÓN" />
+                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#mostrarInicio" style="-fx-font-family: 'Georgia', serif;" styleClass="boton-menu" text="•  Inicio" />
+                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#mostrarPedidos" style="-fx-font-family: 'Georgia', serif;" styleClass="boton-menu" text="•  Pedidos" />
+                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#mostrarClientes" style="-fx-font-family: 'Georgia', serif;" styleClass="boton-menu" text="•  Gestión de Clientes" />
 
                 <Pane VBox.vgrow="ALWAYS" />
                 <Separator style="-fx-opacity: 0.2;" />
-                <Label style="-fx-text-fill: #A1A1AA; -fx-font-size: 11px;" text="DSY1102 • La Massa" />
+                <Label style="-fx-font-family: 'Georgia', serif; -fx-text-fill: #A1A1AA; -fx-font-size: 11px; -fx-font-weight: bold;" text="004D • La Massa" />
             </children>
         </VBox>
     </left>
 
-    <!-- contenedor -->
+    <!-- Contenedor Central -->
     <center>
         <StackPane fx:id="contenedorCentral" BorderPane.alignment="CENTER">
             <children>
-                <VBox fx:id="panelBienvenida" alignment="CENTER" maxHeight="420.0" maxWidth="540.0" spacing="18.0" styleClass="tarjeta-bienvenida">
+                <VBox fx:id="panelBienvenida" alignment="CENTER" maxHeight="517.0" maxWidth="664.0" prefHeight="517.0" prefWidth="643.0" spacing="18.0" styleClass="tarjeta-bienvenida">
                     <children>
-                        <!-- espacio 130x130 -->
-                        <ImageView fx:id="imgBienvenida" fitHeight="130.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true" />
+                        <ImageView fx:id="imgBienvenida" fitHeight="236.0" fitWidth="474.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@imagenes/banner.jpg" />
+                            </image>
+                        </ImageView>
 
-                        <Label style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #18181B;" text="¡Bienvenido a La Massa!" />
-                        <Label style="-fx-font-size: 14px; -fx-text-fill: #52525B; -fx-text-alignment: center;" text="Selecciona una acción rápida para comenzar a gestionar el turno:" wrapText="true" />
+                        <Label style="-fx-font-family: 'Georgia', serif; -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #18181B;" text="Bienvenido a La Massa" />
+                        <Label style="-fx-font-family: 'Georgia', serif; -fx-font-size: 14px; -fx-text-fill: #52525B; -fx-text-alignment: center;" text="Selecciona una acción rápida para comenzar a gestionar el turno:" wrapText="true" />
 
                         <HBox alignment="CENTER" spacing="15.0">
                             <VBox.margin>
                                 <Insets top="10.0" />
                             </VBox.margin>
                             <children>
-                                <Button mnemonicParsing="false" onAction="#mostrarClientes" prefHeight="45.0" prefWidth="190.0" styleClass="boton-naranja" text="Registrar Cliente" />
-                                <Button mnemonicParsing="false" onAction="#mostrarPedidos" prefHeight="45.0" prefWidth="190.0" styleClass="boton-rojo" text="Ingresar Pedido" />
+                                <Button mnemonicParsing="false" onAction="#mostrarClientes" prefHeight="45.0" prefWidth="190.0" style="-fx-font-family: 'Georgia', serif;" styleClass="boton-naranja" text="Registrar Cliente" />
+                                <Button mnemonicParsing="false" onAction="#mostrarPedidos" prefHeight="45.0" prefWidth="190.0" style="-fx-font-family: 'Georgia', serif;" styleClass="boton-rojo" text="Ingresar Pedido" />
                             </children>
                         </HBox>
                     </children>

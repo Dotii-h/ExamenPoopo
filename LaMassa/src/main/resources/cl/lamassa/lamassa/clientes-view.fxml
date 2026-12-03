@@ -6,74 +6,133 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- Vista sobre el apartado de los clientes, no creo que tengamos que cambiar nada de aaqui -->
+<!-- Vista de Gestión de MichiClientes - Michi Pizzería La Massa -->
 
-<HBox spacing="20.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.lamassa.lamassa.Controller.ClientesController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
+<VBox spacing="0.0" style="-fx-font-family: 'Georgia', serif;" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.lamassa.lamassa.Controller.ClientesController">
     <children>
-        <!-- formulario -->
-        <VBox prefWidth="350.0" spacing="10.0" styleClass="tarjeta">
+        <!-- Barra superior de la vista con espacio para el logo -->
+        <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="barra-superior">
+            <padding>
+                <Insets bottom="12.0" left="22.0" right="22.0" top="12.0" />
+            </padding>
             <children>
-                <Label style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #18181B;" text="Registrar Cliente" />
-
-                <Label style="-fx-font-weight: bold;" text="RUT (ej. 12345678-9):" />
-                <TextField fx:id="txtRut" promptText="Ingrese RUT con guion" />
-
-                <Label style="-fx-font-weight: bold;" text="Nombre Completo:" />
-                <TextField fx:id="txtNombre" promptText="Nombre y apellido" />
-
-                <Label style="-fx-font-weight: bold;" text="Teléfono (9 dígitos):" />
-                <TextField fx:id="txtTelefono" promptText="Ej. 912345678" />
-
-                <Label style="-fx-font-weight: bold;" text="Dirección de Entrega:" />
-                <TextField fx:id="txtDireccion" promptText="Calle, número y comuna" />
-
-                <HBox spacing="10.0">
-                    <VBox.margin>
-                        <Insets top="10.0" />
-                    </VBox.margin>
-                    <children>
-                        <Button fx:id="btnGuardarCliente" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="boton-rojo" text="Guardar Cliente" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="btnLimpiarCliente" mnemonicParsing="false" styleClass="boton-secundario" text="Limpiar" />
-                    </children>
-                </HBox>
-
-                <!-- espacioimagen -->
-                <ImageView fx:id="imgBannerCliente" fitHeight="110.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true">
-                    <VBox.margin>
-                        <Insets top="15.0" />
-                    </VBox.margin>
+                <ImageView fx:id="imgLogoClientes" fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@imagenes/logoenano2try.png" />
+                    </image>
                 </ImageView>
-            </children>
-        </VBox>
-
-        <!-- tablad -->
-        <VBox spacing="12.0" styleClass="tarjeta" HBox.hgrow="ALWAYS">
-            <children>
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <VBox spacing="2.0">
                     <children>
-                        <Label style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #18181B;" text="Clientes Registrados" HBox.hgrow="ALWAYS" />
-                        <TextField fx:id="txtBuscarRut" prefWidth="210.0" promptText="Buscar por RUT..." />
+                        <Label style="-fx-font-family: 'Georgia', serif; -fx-font-size: 18px; -fx-font-weight: bold;" styleClass="titulo-principal" text="Gestión de MichiClientes • La Massa" />
+                        <Label style="-fx-font-family: 'Georgia', serif; -fx-font-size: 12px;" styleClass="subtitulo-barra" text="Registro y directorio de clientes frecuentes de la pizzería" />
                     </children>
-                </HBox>
-                <TableView fx:id="tablaClientes" VBox.vgrow="ALWAYS">
-                    <columns>
-                        <TableColumn fx:id="colRut" prefWidth="110.0" text="RUT" />
-                        <TableColumn fx:id="colNombre" prefWidth="180.0" text="Nombre Completo" />
-                        <TableColumn fx:id="colTelefono" prefWidth="110.0" text="Teléfono" />
-                        <TableColumn fx:id="colDireccion" prefWidth="220.0" text="Dirección" />
-                    </columns>
-                    <columnResizePolicy>
-                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-                    </columnResizePolicy>
-                </TableView>
+                </VBox>
+                <Pane HBox.hgrow="ALWAYS" />
             </children>
-        </VBox>
+        </HBox>
+
+        <!-- Contenedor principal dividido: Formulario + Tabla -->
+        <HBox spacing="24.0" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets bottom="22.0" left="22.0" right="22.0" top="22.0" />
+            </padding>
+            <children>
+                <!-- Formulario de Registro -->
+                <VBox prefWidth="380.0" spacing="12.0" styleClass="tarjeta">
+                    <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                    </padding>
+                    <children>
+                        <Label style="-fx-font-family: 'Georgia', serif; -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #18181B;" text="Registrar MichiCliente" />
+
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label style="-fx-font-weight: bold;" text="RUT (ej. 12345678-9):" />
+                                <TextField fx:id="txtRut" promptText="Ingrese RUT con guion" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label style="-fx-font-weight: bold;" text="Nombre Completo:" />
+                                <TextField fx:id="txtNombre" promptText="Nombre y apellido" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label style="-fx-font-weight: bold;" text="Teléfono (9 dígitos):" />
+                                <TextField fx:id="txtTelefono" promptText="Ej. 912345678" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label style="-fx-font-weight: bold;" text="Dirección de Entrega:" />
+                                <TextField fx:id="txtDireccion" promptText="Calle, número y comuna" />
+                            </children>
+                        </VBox>
+
+                        <HBox spacing="12.0">
+                            <VBox.margin>
+                                <Insets top="10.0" />
+                            </VBox.margin>
+                            <children>
+                                <Button fx:id="btnGuardarCliente" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="38.0" styleClass="boton-rojo" text="Guardar Cliente" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="btnLimpiarCliente" mnemonicParsing="false" prefHeight="38.0" styleClass="boton-secundario" text="Limpiar" />
+                            </children>
+                        </HBox>
+
+                        <!-- Banner decorativo de michis centrado -->
+                        <HBox alignment="CENTER">
+                            <VBox.margin>
+                                <Insets top="12.0" />
+                            </VBox.margin>
+                            <children>
+                                <ImageView fx:id="imgBannerCliente" fitHeight="125.0" fitWidth="320.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@imagenes/banner.jpg" />
+                                    </image>
+                                </ImageView>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Tabla de MichiClientes -->
+                <VBox spacing="14.0" styleClass="tarjeta" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                    </padding>
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <children>
+                                <Label style="-fx-font-family: 'Georgia', serif; -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #18181B;" text="MichiClientes Registrados" HBox.hgrow="ALWAYS" />
+                                <Pane HBox.hgrow="ALWAYS" />
+                                <TextField fx:id="txtBuscarRut" prefWidth="220.0" promptText="Buscar por RUT..." />
+                            </children>
+                        </HBox>
+
+                        <TableView fx:id="tablaClientes" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colRut" prefWidth="115.0" text="RUT" />
+                                <TableColumn fx:id="colNombre" prefWidth="185.0" text="Nombre Completo" />
+                                <TableColumn fx:id="colTelefono" prefWidth="115.0" text="Teléfono" />
+                                <TableColumn fx:id="colDireccion" prefWidth="225.0" text="Dirección" />
+                            </columns>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                            </columnResizePolicy>
+                        </TableView>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
     </children>
-</HBox>
+</VBox>
