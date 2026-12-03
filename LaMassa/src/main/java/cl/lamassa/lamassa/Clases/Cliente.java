@@ -23,7 +23,6 @@ public class Cliente {
     public String getRut() {
         return rut;
     }
-
     public void setRut(String rut) {
         this.rut = rut;
     }
@@ -31,7 +30,6 @@ public class Cliente {
     public String getNombreCompleto() {
         return nombreCompleto;
     }
-
     public void setNombreCompleto(String nombreCompleto) {
         this.nombreCompleto = nombreCompleto;
     }
@@ -39,7 +37,6 @@ public class Cliente {
     public String getTelefono() {
         return telefono;
     }
-
     public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
@@ -47,12 +44,11 @@ public class Cliente {
     public String getDireccionEntrega() {
         return direccionEntrega;
     }
-
     public void setDireccionEntrega(String direccionEntrega) {
         this.direccionEntrega = direccionEntrega;
     }
 
-    // metodo, Hasta ahora solo este que es el toString que es un metodo nativo de java
+    // metodo, hasta ahora solo este que es el toString que es un metodo nativo de java
 
     @Override
     public String toString() {
