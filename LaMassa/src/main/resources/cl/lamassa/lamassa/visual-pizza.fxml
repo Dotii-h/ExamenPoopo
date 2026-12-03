@@ -11,6 +11,8 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
+<!-- Esta será la vista principal, como de bienvenida -->
+
 <BorderPane prefHeight="700.0" prefWidth="1150.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.lamassa.lamassa.Controller.ControladorPrio">
 
     <!-- barra -->

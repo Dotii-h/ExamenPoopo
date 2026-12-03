@@ -18,3 +18,13 @@ public class ConexionBD {
         return conexion;
     }
 }
+
+
+/*
+* Se intentó usar el MYSQL workbench pero nos tiró un error.
+* Referente a este error, buscando la info era un problema
+* referente a las version del workbench con
+* la version del xammp.
+* Decidimos usar Phpmyadmin directamente del Xammp
+* como se hizo en el taller de reforzamiento
+* */

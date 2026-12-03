@@ -10,6 +10,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
+<!-- Vista sobre el apartado de los clientes, no creo que tengamos que cambiar nada de aaqui -->
+
 <HBox spacing="20.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.lamassa.lamassa.Controller.ClientesController">
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
