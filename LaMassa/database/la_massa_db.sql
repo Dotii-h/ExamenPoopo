@@ -33,7 +33,6 @@ CREATE TABLE pedidos (
                          precio_total INT NOT NULL DEFAULT 0,
                          tiempo_preparacion INT NOT NULL DEFAULT 0,
                          ingrediente_principal VARCHAR(50),
-                         porciones_queso_extra INT DEFAULT 0,
                          especialidad_autor VARCHAR(60),
                          salsa_especial BOOLEAN DEFAULT FALSE,
                          CONSTRAINT fk_pedido_cliente FOREIGN KEY (rut_cliente) REFERENCES clientes(rut)
