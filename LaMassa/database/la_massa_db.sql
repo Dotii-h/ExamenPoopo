@@ -39,3 +39,5 @@ CREATE TABLE pedidos (
                              ON UPDATE CASCADE
                              ON DELETE RESTRICT
 );
+SELECT * FROM clientes;
+SELECT * FROM pedidos;
