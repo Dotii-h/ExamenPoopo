@@ -37,14 +37,13 @@ public class PedidoRepository {
             if (pedido instanceof PizzaClasica clasica) {
                 ps.setString(3, "CLASICA");
                 ps.setString(10, clasica.getIngredientePrincipal());
-                ps.setNull(12, Types.VARCHAR);
-                ps.setBoolean(13, false);
+                ps.setNull(11, Types.VARCHAR);
+                ps.setBoolean(12, false);
             } else if (pedido instanceof PizzaGourmet gourmet) {
                 ps.setString(3, "GOURMET");
                 ps.setNull(10, Types.VARCHAR);
-                ps.setInt(11, 0);
-                ps.setString(12, gourmet.getEspecialidadAutor());
-                ps.setBoolean(13, gourmet.isSalsaEspecial());
+                ps.setString(11, gourmet.getEspecialidadAutor());
+                ps.setBoolean(12, gourmet.isSalsaEspecial());
             }
 
             ps.executeUpdate();
