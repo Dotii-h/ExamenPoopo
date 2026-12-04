@@ -17,8 +17,8 @@ public class PedidoRepository {
         String sql = """
             INSERT INTO pedidos (
                 codigo, rut_cliente, cantidad, tamano, tipo_masa, tipo_pedido, estado,
-                ingrediente, queso_extra, especialidad, borde_relleno, salsa_especial, total
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ingrediente, queso_extra, especialidad, salsa_especial, total
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
 
         try (Connection conn = conexionBD.getConexion();
@@ -44,7 +44,6 @@ public class PedidoRepository {
                 ps.setNull(8, Types.VARCHAR);
                 ps.setNull(9, Types.INTEGER);
                 ps.setString(10, gourmet.getEspecialidadAutor());
-                ps.setString(11, gourmet.getBordeRelleno());
                 ps.setBoolean(12, gourmet.isSalsaEspecial());
             }
 

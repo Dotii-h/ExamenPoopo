@@ -30,7 +30,7 @@
                         <Label style="-fx-font-family: 'Georgia', serif; -fx-font-size: 13px;" styleClass="subtitulo-barra" text="En la michi pizzería todo se amasa a patita" />                    </children>
                 </VBox>
                 <Pane HBox.hgrow="ALWAYS" />
-                <Label fx:id="lblEstadoBD" style="-fx-font-family: 'Georgia', serif; -fx-text-fill: #FFFFFF; -fx-font-weight: bold;" text="● Sistema Activo" />
+                <Label fx:id="lblEstadoBD" style="-fx-font-family: 'Georgia', serif; -fx-text-fill: #FFFFFF; -fx-font-weight: bold;" text="● Sistema motivao" />
             </children>
         </HBox>
     </top>
