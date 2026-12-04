@@ -82,8 +82,8 @@ public class PedidoRepository {
                 if ("CLASICA".equalsIgnoreCase(tipo)) {
                     pedido = new PizzaClasica(
                             codigo, cliente, tamano, masa, cantidad,
-                            rs.getString("ingrediente_principal"),
-                            rs.getInt("porciones_queso_extra")
+                            rs.getString("ingrediente_principal")
+
                     );
                 } else {
                     pedido = new PizzaGourmet(
