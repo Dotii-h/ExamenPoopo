@@ -17,9 +17,9 @@ public class PedidoRepository {
         String sql = """
             INSERT INTO pedidos (
                 codigo, rut_cliente, tipo_pedido, tamano, tipo_masa, cantidad, estado,
-                precio_total, tiempo_preparacion, ingrediente_principal, porciones_queso_extra,
+                precio_total, tiempo_preparacion, ingrediente_principal,
                 especialidad_autor, salsa_especial
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
 
         try (Connection conn = conexionBD.getConexion();
@@ -37,7 +37,6 @@ public class PedidoRepository {
             if (pedido instanceof PizzaClasica clasica) {
                 ps.setString(3, "CLASICA");
                 ps.setString(10, clasica.getIngredientePrincipal());
-                ps.setInt(11, clasica.getPorcionesQuesoExtra());
                 ps.setNull(12, Types.VARCHAR);
                 ps.setBoolean(13, false);
             } else if (pedido instanceof PizzaGourmet gourmet) {

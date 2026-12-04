@@ -68,7 +68,7 @@ public class ClientesController {
             mostrarAlerta(Alert.AlertType.WARNING, "Campos vacíos", "Completa todos los datos del MichiCliente.");
             return;
         }
-        if (!telefono.matches("\\d{9}")) {
+        if (!esTelefonoValido(telefono)) {
             mostrarAlerta(Alert.AlertType.WARNING, "Teléfono inválido", "El teléfono debe tener exactamente 9 dígitos.");
             return;
         }
@@ -91,6 +91,20 @@ public class ClientesController {
         txtDireccion.clear();
     }
 
+    private boolean esTelefonoValido(String telefono) {
+        if (telefono.length() != 9) {
+            return false;
+        }
+
+        for (int i = 0; i < 9; i++) {
+            if (!Character.isDigit(telefono.charAt(i))) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
         Alert alert = new Alert(tipo);
         alert.setTitle(titulo);
@@ -99,3 +113,4 @@ public class ClientesController {
         alert.showAndWait();
     }
 }
+
