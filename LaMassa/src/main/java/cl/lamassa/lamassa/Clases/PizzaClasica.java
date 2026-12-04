@@ -2,20 +2,18 @@ package cl.lamassa.lamassa.Clases;
 
 public class PizzaClasica extends PedidoPizza {
     private String ingredientePrincipal;
-    private int porcionesQuesoExtra;
+
 
     public PizzaClasica(String codigo, Cliente cliente, String tamano, String tipoMasa, int cantidad,
                         String ingredientePrincipal) {
         super(codigo, cliente, tamano, tipoMasa, cantidad);
         this.ingredientePrincipal = ingredientePrincipal;
-        this.porcionesQuesoExtra = porcionesQuesoExtra;
     }
 
     @Override
     public int calcularPrecioTotal() {
         int subtotalBase = obtenerValorBaseTamano() * getCantidad();
-        int extraQueso = porcionesQuesoExtra * 1200;
-        return subtotalBase + extraQueso;
+        return subtotalBase;
     }
 
     @Override
@@ -25,21 +23,17 @@ public class PizzaClasica extends PedidoPizza {
 
     @Override
     public int calcularTiempoPreparacion() {
-        return 12 + (getCantidad() * 2) + porcionesQuesoExtra;
+        return 12 + (getCantidad() * 2);
     }
 
     @Override
     public String generarResumenComanda() {
-        return " COMANDA [" + getCodigo() + "] - TU PIZZA CLÁSICA LISTA PARA EL SERVICIO\n" +
+        return " COMANDA [" + getCodigo() + "] - TU PIZZA CLÁSICA no gourmet pq eres pobre\n" +
                 "Tamaño: " + getTamano() + " | Masa: " + getTipoMasa() + " | Cant: " + getCantidad() + "\n" +
-                "Ingrediente: " + ingredientePrincipal + " | Queso Extra: " + porcionesQuesoExtra + " porciones\n" +
+                "Ingrediente: " + ingredientePrincipal +
                 "Tiempo estimado: " + calcularTiempoPreparacion() + " min | Estado: " + getEstado() + "\n" +
                 "Pizza lista pa hornear jiji juju";
     }
 
     public String getIngredientePrincipal() { return ingredientePrincipal; }
-    public void setIngredientePrincipal(String ingredientePrincipal) { this.ingredientePrincipal = ingredientePrincipal; }
-
-    public int getPorcionesQuesoExtra() { return porcionesQuesoExtra; }
-    public void setPorcionesQuesoExtra(int porcionesQuesoExtra) { this.porcionesQuesoExtra = porcionesQuesoExtra; }
 }
