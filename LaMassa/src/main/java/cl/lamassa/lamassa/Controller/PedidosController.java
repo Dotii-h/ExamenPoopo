@@ -26,7 +26,6 @@ public class PedidosController {
     @FXML private ComboBox<String> cbTipoPedido;
     @FXML private VBox panelClasica;
     @FXML private ComboBox<String> cbIngrediente;
-    @FXML private TextField txtQuesoExtra;
     @FXML private VBox panelGourmet;
     @FXML private ComboBox<String> cbEspecialidad;
     @FXML private CheckBox chkSalsaEspecial;
@@ -71,7 +70,6 @@ public class PedidosController {
 
         cbTipoPedido.setValue("Clásica");
         txtCantidad.setText("1");
-        txtQuesoExtra.setText("0");
     }
 
     private void configurarTabla() {
@@ -122,10 +120,8 @@ public class PedidosController {
                 mostrarAlerta(Alert.AlertType.WARNING, "Falta ingrediente", "Selecciona un ingrediente principal.");
                 return;
             }
-            int quesoExtra = leerEntero(txtQuesoExtra.getText(), 0, 3, "El queso extra debe ser un número entre 0 y 3.");
-            if (quesoExtra == -1) return;
 
-            nuevoPedido = new PizzaClasica(codigo, cliente, tamano, masa, cantidad, ingrediente, quesoExtra);
+            nuevoPedido = new PizzaClasica(codigo, cliente, tamano, masa, cantidad, ingrediente);
         } else {
             String especialidad = cbEspecialidad.getValue();
             if (especialidad == null) {
@@ -183,7 +179,6 @@ public class PedidosController {
     private void limpiarFormulario() {
         txtCodigo.clear();
         txtCantidad.setText("1");
-        txtQuesoExtra.setText("0");
         chkSalsaEspecial.setSelected(false);
     }
 

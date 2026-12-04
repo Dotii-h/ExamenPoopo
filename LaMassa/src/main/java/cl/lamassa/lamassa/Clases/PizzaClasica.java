@@ -5,7 +5,7 @@ public class PizzaClasica extends PedidoPizza {
     private int porcionesQuesoExtra;
 
     public PizzaClasica(String codigo, Cliente cliente, String tamano, String tipoMasa, int cantidad,
-                        String ingredientePrincipal, int porcionesQuesoExtra) {
+                        String ingredientePrincipal) {
         super(codigo, cliente, tamano, tipoMasa, cantidad);
         this.ingredientePrincipal = ingredientePrincipal;
         this.porcionesQuesoExtra = porcionesQuesoExtra;
