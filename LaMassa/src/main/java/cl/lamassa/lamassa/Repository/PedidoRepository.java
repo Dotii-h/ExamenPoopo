@@ -16,9 +16,10 @@ public class PedidoRepository {
     public void guardar(PedidoPizza pedido) throws SQLException {
         String sql = """
             INSERT INTO pedidos (
-                codigo, rut_cliente, cantidad, tamano, tipo_masa, tipo_pedido, estado,
-                ingrediente, queso_extra, especialidad, salsa_especial, total
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                codigo, rut_cliente, tipo_pedido, tamano, tipo_masa, cantidad, estado,
+                precio_total, tiempo_preparacion, ingrediente_principal, porciones_queso_extra,
+                especialidad_autor, salsa_especial
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
 
         try (Connection conn = conexionBD.getConexion();
@@ -26,25 +27,25 @@ public class PedidoRepository {
 
             ps.setString(1, pedido.getCodigo());
             ps.setString(2, pedido.getCliente().getRut());
-            ps.setInt(3, pedido.getCantidad());
             ps.setString(4, pedido.getTamano());
             ps.setString(5, pedido.getTipoMasa());
+            ps.setInt(6, pedido.getCantidad());
             ps.setString(7, pedido.getEstado());
-            ps.setInt(13, pedido.calcularPrecioTotal());
+            ps.setInt(8, pedido.calcularPrecioTotal());
+            ps.setInt(9, pedido.calcularTiempoPreparacion());
 
             if (pedido instanceof PizzaClasica clasica) {
-                ps.setString(6, "CLASICA");
-                ps.setString(8, clasica.getIngredientePrincipal());
-                ps.setInt(9, clasica.getPorcionesQuesoExtra());
-                ps.setNull(10, Types.VARCHAR);
-                ps.setNull(11, Types.VARCHAR);
-                ps.setNull(12, Types.TINYINT);
+                ps.setString(3, "CLASICA");
+                ps.setString(10, clasica.getIngredientePrincipal());
+                ps.setInt(11, clasica.getPorcionesQuesoExtra());
+                ps.setNull(12, Types.VARCHAR);
+                ps.setBoolean(13, false);
             } else if (pedido instanceof PizzaGourmet gourmet) {
-                ps.setString(6, "GOURMET");
-                ps.setNull(8, Types.VARCHAR);
-                ps.setNull(9, Types.INTEGER);
-                ps.setString(10, gourmet.getEspecialidadAutor());
-                ps.setBoolean(12, gourmet.isSalsaEspecial());
+                ps.setString(3, "GOURMET");
+                ps.setNull(10, Types.VARCHAR);
+                ps.setInt(11, 0);
+                ps.setString(12, gourmet.getEspecialidadAutor());
+                ps.setBoolean(13, gourmet.isSalsaEspecial());
             }
 
             ps.executeUpdate();
@@ -81,13 +82,13 @@ public class PedidoRepository {
                 if ("CLASICA".equalsIgnoreCase(tipo)) {
                     pedido = new PizzaClasica(
                             codigo, cliente, tamano, masa, cantidad,
-                            rs.getString("ingrediente"),
-                            rs.getInt("queso_extra")
+                            rs.getString("ingrediente_principal"),
+                            rs.getInt("porciones_queso_extra")
                     );
                 } else {
                     pedido = new PizzaGourmet(
                             codigo, cliente, tamano, masa, cantidad,
-                            rs.getString("especialidad"),
+                            rs.getString("especialidad_autor"),
                             rs.getBoolean("salsa_especial")
                     );
                 }
